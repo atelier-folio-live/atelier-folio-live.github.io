@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Web Prototypes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #F4F1EA;
+      color: #1B1A17;
+      font-family: Georgia, "Noto Serif SC", serif;
+      display: grid;
+      place-items: center;
+      padding: 40px 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 680px;
+    }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B655D;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 36px;
+    }
+    ul { list-style: none; border-top: 1px solid rgba(27,26,23,0.16); }
+    li { border-bottom: 1px solid rgba(27,26,23,0.16); }
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 24px 0;
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    a:hover { opacity: 0.68; transform: translateX(4px); }
+    .name { font-size: 22px; }
+    .meta {
+      font-family: ui-sans-serif, system-ui, "Noto Sans SC", sans-serif;
+      font-size: 14px;
+      color: #6B655D;
+    }
+    @media (max-width: 540px) {
+      a { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Selected Interactive Prototypes</p>
+    <h1>Two Contrasting Directions</h1>
+    <ul>
+      <li>
+        <a href="./halvorsen-kjaer/">
+          <span class="name">Halvorsen &amp; Kjær</span>
+          <span class="meta">Copenhagen Architecture · Editorial Light &rarr;</span>
+        </a>
+      </li>
+      <li>
+        <a href="./alder-london/">
+          <span class="name">ALDER London</span>
+          <span class="meta">Wood-Fired Counter Dining · Tactile Dark &rarr;</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>
