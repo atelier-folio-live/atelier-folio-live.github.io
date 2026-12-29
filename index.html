@@ -1,93 +1,249 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Selected Web Prototypes</title>
+  <title>精选在线商业与品牌交互样板 · Selected Web Prototypes</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background: #F4F1EA;
-      color: #1B1A17;
-      font-family: Georgia, "Noto Serif SC", serif;
+      background: #F6F2EB;
+      color: #1D1815;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
       display: grid;
       place-items: center;
-      padding: 40px 24px;
+      padding: 48px 24px 64px;
+      -webkit-font-smoothing: antialiased;
     }
     main {
       width: 100%;
-      max-width: 680px;
+      max-width: 780px;
     }
     .eyebrow {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #6B655D;
-      margin-bottom: 14px;
+      color: #70655B;
+      margin-bottom: 12px;
     }
     h1 {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 400;
-      letter-spacing: -0.02em;
+      font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .lead {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #5C5249;
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+    .track {
       margin-bottom: 36px;
     }
-    ul { list-style: none; border-top: 1px solid rgba(27,26,23,0.16); }
-    li { border-bottom: 1px solid rgba(27,26,23,0.16); }
-    a {
+    .track:last-of-type {
+      margin-bottom: 0;
+    }
+    .track-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .track-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #8A4A22;
+      text-transform: uppercase;
+    }
+    .track.craft .track-title {
+      color: #4F4841;
+    }
+    .track-sub {
+      font-size: 12.5px;
+      color: #7A7067;
+    }
+    ul {
+      list-style: none;
+      border-top: 1px solid rgba(29, 24, 21, 0.14);
+    }
+    li {
+      border-bottom: 1px solid rgba(29, 24, 21, 0.14);
+    }
+    a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 20px;
-      padding: 24px 0;
+      padding: 20px 10px;
+      margin-inline: -10px;
+      border-radius: 12px;
       text-decoration: none;
       color: inherit;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
-    a:hover { opacity: 0.68; transform: translateX(4px); }
-    .name { font-size: 22px; }
-    .meta {
-      font-family: ui-sans-serif, system-ui, "Noto Sans SC", sans-serif;
+    a:hover, a:focus-visible {
+      background: rgba(255, 252, 247, 0.85);
+      transform: translateX(4px);
+      outline: none;
+    }
+    a:focus-visible {
+      box-shadow: 0 0 0 2px #C9480C;
+    }
+    .left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .name-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .name {
+      font-family: Georgia, "Noto Serif SC", serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: #1D1815;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFE7CE;
+      color: #B4400B;
+    }
+    .desc {
+      font-size: 13.5px;
+      color: #655A50;
+      line-height: 1.5;
+    }
+    .arrow {
+      flex-shrink: 0;
       font-size: 14px;
-      color: #6B655D;
+      font-weight: 600;
+      color: #8A4A22;
+      white-space: nowrap;
     }
-    @media (max-width: 540px) {
-      a { flex-direction: column; gap: 6px; }
+    .track.craft .arrow {
+      color: #5C534B;
+    }
+    footer {
+      margin-top: 34px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(29, 24, 21, 0.09);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #7D7369;
+    }
+    @media (max-width: 600px) {
+      body { padding: 32px 18px 48px; }
+      .track-head { flex-direction: column; gap: 3px; }
+      a { flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px 8px; }
+      .name { font-size: 19px; }
     }
   </style>
 </head>
 <body>
   <main>
-    <p class="eyebrow">Selected Interactive Prototypes</p>
-    <h1>Four Contrasting Directions</h1>
-    <ul>
-      <li>
-        <a href="./halvorsen-kjaer/">
-          <span class="name">Halvorsen &amp; Kjær</span>
-          <span class="meta">Copenhagen Architecture · Editorial Light &rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a href="./alder-london/">
-          <span class="name">ALDER London</span>
-          <span class="meta">Wood-Fired Counter Dining · Tactile Dark &rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a href="./kineta-lab/">
-          <span class="name">KINETA LAB</span>
-          <span class="meta">Interactive 3D Workbench &amp; Design System &rarr;</span>
-        </a>
-      </li>
-      <li>
-        <a href="./ironindex/">
-          <span class="name">IRONINDEX</span>
-          <span class="meta">Heavy Machinery Parts Catalog &amp; RFQ Workbench &rarr;</span>
-        </a>
-      </li>
-    </ul>
+    <p class="eyebrow">Selected Interactive Prototypes · 2026</p>
+    <h1>商业转化与高定品牌 · 在线演示总览</h1>
+    <p class="lead">覆盖中小商家高频成交所需的明亮卖货 / 询价落地页，以及高客单品牌官网与 3D 交互体验；全站均支持桌面与移动端实操浏览。</p>
+
+    <section class="track commercial" aria-labelledby="t-commercial">
+      <div class="track-head">
+        <h2 class="track-title" id="t-commercial">01 · 商业实战与高转化落地页</h2>
+        <span class="track-sub">Commercial DTC &amp; B2B Conversion</span>
+      </div>
+      <ul>
+        <li>
+          <a href="./nuotuan-goods/">
+            <span class="left">
+              <span class="name-row">
+                <span class="name">糯团好物 · NUOTUAN GOODS</span>
+                <span class="badge">NEW · 商业卖货</span>
+              </span>
+              <span class="desc">明亮暖系文创毛绒 DTC 电商站 · 多规格选款、手写贺卡定制、满额包邮凑单与移动端底部抢购条（中/英）</span>
+            </span>
+            <span class="arrow">打开演示 &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="./ironindex/">
+            <span class="left">
+              <span class="name-row">
+                <span class="name">IRONINDEX</span>
+              </span>
+              <span class="desc">重工机械零件目录与在线询价工作台 · 多规格检索、图纸规格卡与 B2B 批量 RFQ 转化流程</span>
+            </span>
+            <span class="arrow">打开演示 &rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="track craft" aria-labelledby="t-craft">
+      <div class="track-head">
+        <h2 class="track-title" id="t-craft">02 · 高定品牌与交互体验上限</h2>
+        <span class="track-sub">Editorial Craft &amp; Interactive 3D</span>
+      </div>
+      <ul>
+        <li>
+          <a href="./halvorsen-kjaer/">
+            <span class="left">
+              <span class="name-row">
+                <span class="name">Halvorsen &amp; Kjær</span>
+              </span>
+              <span class="desc">哥本哈根建筑与空间事务所 · 极简白调出版物美学、四季日光模拟与建筑构造图谱（中/英）</span>
+            </span>
+            <span class="arrow">打开演示 &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="./alder-london/">
+            <span class="left">
+              <span class="name-row">
+                <span class="name">ALDER London</span>
+              </span>
+              <span class="desc">伦敦明炉吧台料理餐厅 · 暗调材质氛围、18 席吧台视线选座与实时预订抽屉（中/英）</span>
+            </span>
+            <span class="arrow">打开演示 &rarr;</span>
+          </a>
+        </li>
+        <li>
+          <a href="./kineta-lab/">
+            <span class="left">
+              <span class="name-row">
+                <span class="name">KINETA LAB</span>
+              </span>
+              <span class="desc">瑞士精密设计实验室 · 实时 Three.js 3D 物理桌面、光学色散联动与五件专业工具抽屉（中/英）</span>
+            </span>
+            <span class="arrow">打开演示 &rarr;</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Five Contrasting Commercial &amp; Brand Directions</span>
+      <span>均支持 1440px 桌面端与 390px 移动端自适应实操</span>
+    </footer>
   </main>
 </body>
 </html>
